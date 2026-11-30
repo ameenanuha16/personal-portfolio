@@ -1314,3 +1314,549 @@ button {
     transition-duration: .01ms !important;
   }
 }
+/* =====================================
+   AMEENA'S MAROON AVATAR PORTFOLIO
+===================================== */
+
+/* Match the HTML layout */
+.hero-content {
+  position: relative;
+  z-index: 5;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.social-links a:hover {
+  color: var(--wine);
+}
+
+.nav-cta {
+  background: var(--maroon);
+  color: white;
+  padding: 12px 21px;
+  border-radius: 30px;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.nav-cta:hover {
+  background: var(--wine);
+  transform: translateY(-3px);
+}
+
+/* Avatar stage */
+.avatar-platform {
+  position: relative;
+  width: 100%;
+  height: 455px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  perspective: 1000px;
+}
+
+.avatar-halo {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #b66a7d45,
+    #8d294820 55%,
+    transparent 72%
+  );
+  box-shadow: 0 0 65px #8d294825;
+  animation: haloPulse 5s ease-in-out infinite;
+}
+
+@keyframes haloPulse {
+  0%, 100% {
+    scale: .96;
+    opacity: .75;
+  }
+  50% {
+    scale: 1.06;
+    opacity: 1;
+  }
+}
+
+.avatar-frame {
+  position: absolute;
+  z-index: 6;
+  top: 15px;
+  left: 50%;
+  width: min(310px, 78%);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  animation: avatarFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 20px 25px #40132635);
+}
+
+.avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 24px;
+}
+
+@keyframes avatarFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* Floating decorations */
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  border: 1px solid #a84b6535;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 370px;
+  height: 370px;
+  transform: translate(-50%, -50%) rotateX(65deg);
+  animation: orbitRotate 16s linear infinite;
+}
+
+.orbit-two {
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -50%) rotateX(65deg);
+  animation: orbitRotate 12s linear infinite reverse;
+}
+
+@keyframes orbitRotate {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.floating-star {
+  position: absolute;
+  z-index: 12;
+  color: var(--gold);
+  font-size: 25px;
+  animation: starFloat 3s ease-in-out infinite;
+}
+
+.star-one {
+  top: 23%;
+  left: 9%;
+}
+
+.star-two {
+  top: 55%;
+  right: 7%;
+  animation-delay: .8s;
+}
+
+.star-three {
+  bottom: 20%;
+  left: 18%;
+  animation-delay: 1.5s;
+}
+
+@keyframes starFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-13px) rotate(25deg);
+  }
+}
+
+/* Speech bubble */
+.speech {
+  top: 25px;
+  right: 1%;
+  max-width: 220px;
+  line-height: 1.6;
+  z-index: 30;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 24px;
+  width: 17px;
+  height: 17px;
+  background: white;
+  transform: rotate(45deg);
+  border-right: 1px solid #f0dce0;
+  border-bottom: 1px solid #f0dce0;
+}
+
+/* Desk and laptop depth */
+.desk {
+  bottom: 58px;
+  width: 88%;
+}
+
+.laptop {
+  transform: translateX(-50%) translateZ(35px);
+}
+
+.platform-base {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  width: 75%;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(90deg, #64152f, #bd7186, #64152f);
+  box-shadow: 0 12px 30px #64152f35;
+}
+
+/* Floating information tags */
+.floating-note {
+  position: absolute;
+  z-index: 20;
+  padding: 12px 17px;
+  border: 1px solid #ead4d7;
+  border-radius: 30px;
+  background: #fffaf8;
+  color: var(--maroon);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px #64152f15;
+  animation: noteFloat 4s ease-in-out infinite;
+}
+
+.floating-note span {
+  color: var(--gold);
+  margin-right: 5px;
+}
+
+.note-one {
+  left: -2%;
+  bottom: 26%;
+}
+
+.note-two {
+  right: -2%;
+  bottom: 15%;
+  animation-delay: 1.2s;
+}
+
+@keyframes noteFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+/* Section headings */
+.section-label {
+  color: var(--wine);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--maroon);
+  font-size: clamp(36px, 5vw, 55px);
+  line-height: 1.2;
+  margin-bottom: 35px;
+}
+
+.section-title span {
+  color: var(--rose);
+}
+
+.section-description {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: -15px;
+  margin-bottom: 35px;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-content .large-text {
+  color: var(--maroon);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+}
+
+.interest-tags,
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.interest-tags span,
+.skill-tags span {
+  display: inline-block;
+  padding: 9px 13px;
+  border-radius: 25px;
+  background: #f8eded;
+  border: 1px solid #ecd7da;
+  color: var(--maroon);
+  font-size: 11px;
+}
+
+/* Achievements */
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.achievement-card {
+  padding: 28px;
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #ead4d7;
+  box-shadow: 0 14px 35px #64152f0d;
+  transition: .35s;
+}
+
+.achievement-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 40px #64152f1c;
+}
+
+.achievement-icon {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 17px;
+}
+
+.achievement-card h3 {
+  color: var(--maroon);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.achievement-card ul {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.achievement-card li {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+/* Education */
+.education-year {
+  color: var(--wine);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.education-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 13px;
+  background: #f6e8e9;
+  border-radius: 20px;
+  color: var(--maroon);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Contact and footer */
+.contact-section .section-label {
+  color: var(--gold);
+}
+
+.contact-section > p {
+  color: #e7cbd0;
+  max-width: 520px;
+  margin: 20px auto;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.contact-buttons,
+.contact-socials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.contact-section .secondary-btn {
+  background: transparent;
+  color: white;
+  border-color: #d5ad7880;
+}
+
+.contact-socials {
+  margin: 45px 0 20px;
+}
+
+.contact-socials a {
+  color: #f1dce0;
+  font-size: 12px;
+}
+
+.contact-socials a:hover {
+  color: var(--gold);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 25px 8%;
+  background: #32121f;
+  color: #f1dce0;
+  font-size: 11px;
+}
+
+footer .logo {
+  color: white;
+}
+
+footer p {
+  color: #e7cbd0;
+}
+
+/* Bottom scroll information */
+.hero-bottom {
+  position: absolute;
+  bottom: 22px;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--maroon);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.scroll-line {
+  height: 1px;
+  width: 55px;
+  background: var(--gold);
+}
+
+/* Responsive avatar and cards */
+@media (max-width: 950px) {
+  .achievement-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .nav-cta {
+    display: none;
+  }
+
+  .hero-buttons,
+  .social-links {
+    justify-content: center;
+  }
+
+  .character-scene {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .avatar-platform {
+    height: 390px;
+  }
+
+  .avatar-frame {
+    width: min(270px, 75%);
+  }
+
+  .avatar-halo {
+    width: 270px;
+    height: 270px;
+  }
+
+  .orbit-one {
+    width: 300px;
+    height: 300px;
+  }
+
+  .orbit-two {
+    width: 250px;
+    height: 250px;
+  }
+
+  .floating-note {
+    font-size: 9px;
+    padding: 9px 12px;
+  }
+
+  .note-one {
+    left: 0;
+  }
+
+  .note-two {
+    right: 0;
+  }
+
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-bottom {
+    left: 6%;
+    right: 6%;
+    font-size: 8px;
+  }
+
+  footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
