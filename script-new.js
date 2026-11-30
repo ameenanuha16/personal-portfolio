@@ -2,47 +2,78 @@
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.querySelector(".nav-links");
 
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-
-  menuToggle.textContent =
-    navLinks.classList.contains("open") ? "✕" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.textContent = "☰";
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+    menuToggle.textContent =
+      navLinks.classList.contains("open") ? "✕" : "☰";
   });
-});
 
-// WELCOME GREETING
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
+
+// AVATAR GREETING AND GOODBYE
 const speech = document.getElementById("speech");
+let greeted = false;
+let saidGoodbye = false;
+let voiceAllowed = false;
 
-const greetings = [
-  "Heyyy! Welcome to my world! 💗",
-  "Hello there! So happy you're here! ✨",
-  "Come, let's explore my journey! 🌸",
-  "Thanks for visiting my portfolio! 💕"
-];
+function speakAvatar(message) {
+  if (!voiceAllowed || !("speechSynthesis" in window)) return;
 
-let greetingIndex = 0;
+  window.speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(message);
+  voice.rate = 0.95;
+  voice.pitch = 1.1;
+
+  window.speechSynthesis.speak(voice);
+}
+
+function greetVisitor() {
+  if (greeted || !speech) return;
+
+  greeted = true;
+  speech.textContent =
+    "Heyyy! Welcome to Ameena's portfolio! 💗";
+
+  speakAvatar("Hey! Welcome to Ameena's portfolio!");
+}
+
+function sayGoodbye() {
+  if (saidGoodbye || !speech) return;
+
+  saidGoodbye = true;
+  speech.textContent =
+    "Thank you for exploring my portfolio! See you soon, byeee! 💗";
+
+  speakAvatar(
+    "Thank you for exploring my portfolio. See you soon, bye!"
+  );
+}
 
 window.addEventListener("load", () => {
-  speech.textContent = greetings[0];
+  greetVisitor();
 
-  const waveHand = document.querySelector(".wave-hand");
-
-  if (waveHand) {
-    waveHand.style.animation = "none";
-
-    void waveHand.offsetWidth;
-
-    waveHand.style.animation = "wave 1.5s ease-in-out 3";
-  }
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 });
 
-// CHANGE HERO TEXT
+// Enable voice after visitor's first click or tap
+document.addEventListener("pointerdown", () => {
+  voiceAllowed = true;
+
+  if (greeted && !saidGoodbye) {
+    speakAvatar("Hey! Welcome to Ameena's portfolio!");
+  }
+}, { once: true });
+
+// ANIMATED HERO TEXT
 const changingText = document.getElementById("changingText");
 
 const phrases = [
@@ -54,23 +85,19 @@ const phrases = [
 
 let phraseIndex = 0;
 
-setInterval(() => {
-  changingText.style.opacity = "0";
+if (changingText) {
+  setInterval(() => {
+    changingText.style.opacity = "0";
 
-  setTimeout(() => {
-    phraseIndex = (phraseIndex + 1) % phrases.length;
-    changingText.textContent = phrases[phraseIndex];
-    changingText.style.opacity = "1";
-  }, 300);
-}, 3000);
+    setTimeout(() => {
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      changingText.textContent = phrases[phraseIndex];
+      changingText.style.opacity = "1";
+    }, 300);
+  }, 3000);
+}
 
-// CHANGE SPEECH BUBBLE
-setInterval(() => {
-  greetingIndex = (greetingIndex + 1) % greetings.length;
-  speech.textContent = greetings[greetingIndex];
-}, 7000);
-
-// SCROLL REVEAL
+// SECTION REVEAL
 const revealElements = document.querySelectorAll(
   ".section-label, .section-title, .about-content, .skill-card, .project-card, .achievement-card, .education-card"
 );
@@ -79,37 +106,45 @@ revealElements.forEach(element => {
   element.classList.add("reveal");
 });
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.12
-});
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-revealElements.forEach(element => observer.observe(element));
+  revealElements.forEach(element => observer.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("show"));
+}
 
-// BACK TO TOP
+// BACK TO TOP AND GOODBYE AT PAGE END
 const topButton = document.getElementById("topButton");
 
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 400) {
-    topButton.classList.add("visible");
-  } else {
-    topButton.classList.remove("visible");
+function handleScroll() {
+  if (topButton) {
+    topButton.classList.toggle("visible", window.scrollY > 400);
   }
+
+  const atBottom =
+    window.innerHeight + window.scrollY >=
+    document.documentElement.scrollHeight - 90;
+
+  if (atBottom) sayGoodbye();
+}
+
+window.addEventListener("scroll", handleScroll, {
+  passive: true
 });
 
-topButton.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+if (topButton) {
+  topButton.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   });
-});
-
-// CURRENT YEAR
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+}
