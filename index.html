@@ -1,778 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ameena Nuha | Business & Technology</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --pink: #d98eae;
-  --pink-light: #f8e4ed;
-  --lavender: #d9c8f5;
-  --cream: #fffaf7;
-  --dark: #30232e;
-  --muted: #817482;
-  --white: #ffffff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--cream);
-  color: var(--dark);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 19px 8%;
-  background: rgba(255,250,247,.92);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid #f1e3e9;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  color: #bd6e93;
-  font-weight: 600;
-}
-
-.nav-links {
-  display: flex;
-  gap: 23px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.nav-links a:hover { color: var(--pink); }
-
-.hero {
-  min-height: 88vh;
-  padding: 75px 9%;
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  align-items: center;
-  gap: 45px;
-  background:
-    radial-gradient(circle at 85% 25%, #f4dce9, transparent 34%),
-    radial-gradient(circle at 10% 85%, #e9e0f8, transparent 32%);
-}
-
-.tag {
-  display: inline-block;
-  padding: 9px 16px;
-  border: 1px solid #e9bfd2;
-  border-radius: 50px;
-  background: #fff8fb;
-  color: #ae6387;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(45px, 6vw, 76px);
-  line-height: 1.13;
-  margin: 24px 0;
-}
-
-.hero h1 span {
-  color: #ca7b9f;
-  font-style: italic;
-}
-
-.hero p {
-  max-width: 520px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 28px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 13px 22px;
-  border-radius: 40px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.btn-primary {
-  background: #c9799d;
-  color: white;
-  box-shadow: 0 8px 22px #c9799d35;
-}
-
-.btn-outline {
-  border: 1px solid #c9799d;
-  color: #a85e82;
-}
-
-.btn:hover { transform: translateY(-4px); }
-
-.avatar-wrap {
-  display: flex;
-  justify-content: center;
-  position: relative;
-}
-
-.avatar-frame {
-  width: min(390px, 90vw);
-  height: 460px;
-  padding: 9px;
-  border-radius: 46% 46% 25px 25px;
-  background: linear-gradient(145deg, #fff, #e8d5f3, #f4d8e5);
-  box-shadow: 0 22px 60px #8d668c25;
-  overflow: hidden;
-  animation: float 5s ease-in-out infinite;
-}
-
-.avatar-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 25%;
-  border-radius: 44% 44% 18px 18px;
-}
-
-.avatar-note {
-  position: absolute;
-  bottom: 22px;
-  right: -10px;
-  background: white;
-  padding: 13px 18px;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px #30232e15;
-  color: #a85e82;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-section { padding: 85px 9%; }
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-heading small {
-  color: #bd6e93;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 10px;
-}
-
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 5vw, 47px);
-  margin-top: 10px;
-}
-
-.section-heading p {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.about { background: white; }
-
-.about-content {
-  max-width: 790px;
-  margin: auto;
-  text-align: center;
-  line-height: 2;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.about-content strong { color: #b9678d; }
-
-.interest-grid,
-.projects-grid,
-.achievements-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.card {
-  padding: 27px;
-  background: white;
-  border: 1px solid #f0e0e9;
-  border-radius: 22px;
-  box-shadow: 0 8px 28px #9d718410;
-  transition: .35s;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px #9d718425;
-  border-color: #e4b4cb;
-}
-
-.card-icon {
-  font-size: 29px;
-  margin-bottom: 15px;
-}
-
-.card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.skills { background: #fff5fa; }
-
-.skill-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  max-width: 850px;
-  margin: auto;
-}
-
-.pill {
-  padding: 12px 20px;
-  background: white;
-  border: 1px solid #efd3e1;
-  border-radius: 50px;
-  color: #a65e82;
-  font-size: 12px;
-  transition: .3s;
-}
-
-.pill:hover {
-  background: #f7dce9;
-  transform: translateY(-3px);
-}
-
-.projects { background: white; }
-
-.project-number {
-  color: #c8799e;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.project-link {
-  display: inline-block;
-  margin-top: 17px;
-  color: #b9678d;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.education-box {
-  max-width: 700px;
-  margin: auto;
-  padding: 12px 25px;
-  border-left: 3px solid #d98cad;
-  line-height: 2;
-}
-
-.education-box p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.achievements { background: #fff5fa; }
-
-.contact {
-  text-align: center;
-  background: linear-gradient(135deg,#f8e3ed,#eee5fb);
-}
-
-.contact > p {
-  color: #806b7d;
-  margin: 15px 0 25px;
-  font-size: 13px;
-}
-
-.contact-links {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-footer {
-  padding: 25px;
-  background: #30232e;
-  color: #f8dce9;
-  text-align: center;
-  font-size: 11px;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .8s, transform .8s;
-}
-
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media(max-width: 850px) {
-  .hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding: 65px 7%;
-  }
-
-  .hero p { margin: auto; }
-  .hero-buttons { justify-content: center; }
-  .avatar-wrap { margin-top: 25px; }
-
-  .interest-grid,
-  .projects-grid,
-  .achievements-grid {
-    grid-template-columns: 1fr;
-  }
-
-  section { padding: 70px 7%; }
-  nav { padding: 16px 5%; }
-  .nav-links { gap: 12px; font-size: 10px; }
-}
-
-@media(max-width: 480px) {
-  nav { align-items: flex-start; }
-  .nav-links {
-    max-width: 70%;
-    overflow-x: auto;
-  }
-  .nav-links a { white-space: nowrap; }
-  .avatar-frame { height: 390px; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5eafa">
+  <title>Ameena Nuha | Portfolio</title>
+  <link rel="stylesheet" href="style-new.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<nav>
-  <a href="#home" class="logo">Ameena ♡</a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#interests">Interests</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#achievements">Awards</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
-
-<main>
-
-<section class="hero" id="home">
-  <div class="hero-text reveal">
-    <span class="tag">BUSINESS · TECHNOLOGY · INNOVATION</span>
-
-    <h1>Hello, I'm<br><span>Ameena Nuha.</span></h1>
-
-    <p>
-      Computer Science Engineering student passionate about the
-      intersection of business and technology. Exploring business
-      analysis, product management, innovation and digital solutions
-      that solve real-world problems.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#projects" class="btn btn-primary">Explore my work ↗</a>
-      <a href="#contact" class="btn btn-outline">Let's connect ♡</a>
+  <nav class="navbar">
+    <a href="#home" class="logo">AN<span>.</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
     </div>
-  </div>
+    <a href="#contact" class="nav-button">Let's Connect ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </nav>
 
-  <div class="avatar-wrap reveal">
-    <div class="avatar-frame">
-      <img src="ameena-avatar.png"
-           alt="Ameena Nuha - Business and Technology Portfolio">
-    </div>
-    <div class="avatar-note">Business × Technology ✨</div>
-  </div>
-</section>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
 
-<section class="about" id="about">
-  <div class="section-heading reveal">
-    <small>Get to know me</small>
-    <h2>Beyond the ordinary ♡</h2>
-  </div>
+      <div class="hero-copy">
+        <div class="availability"><span></span> OPEN TO OPPORTUNITIES</div>
+        <p class="eyebrow">HELLO, I'M</p>
+        <h1>Ameena <span>Nuha.</span></h1>
+        <h2>Technology meets <span>creativity.</span></h2>
+        <p class="hero-description">
+          Computer Science Engineering student, curious thinker and aspiring
+          technology professional. I enjoy turning ideas into meaningful
+          digital experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="primary-btn">Explore My Work ↗</a>
+          <a href="#about" class="secondary-btn">Discover Me</a>
+        </div>
+        <div class="social-mini">
+          <a href="https://github.com/ameenanuha16" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/ameena-nuha-1b3a54358/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.instagram.com/nuhaa05_/" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
 
-  <div class="about-content reveal">
-    I'm Ameena Nuha, a Computer Science Engineering student from
-    Mysuru, Karnataka. I'm interested in how technology, business
-    strategy and creative thinking come together to build meaningful
-    solutions.
+      <div class="character-scene">
+        <div class="scene-label">MY LITTLE WORKSPACE ✨</div>
+        <div class="speech" id="speech">Heyyy! Welcome to my little world! 💗</div>
 
-    <br><br>
+        <div class="desk-scene">
+          <div class="plant">🌿</div>
+          <div class="lamp">☁️</div>
 
-    I enjoy exploring new ideas, understanding problems, organising
-    information and working on projects that connect people and
-    technology.
+          <div class="girl">
+            <div class="hair-back"></div>
+            <div class="body">
+              <div class="shirt-collar"></div>
+            </div>
+            <div class="neck"></div>
+            <div class="head">
+              <div class="hair-top"></div>
+              <div class="hair-side left"></div>
+              <div class="hair-side right"></div>
+              <div class="bangs"></div>
+              <div class="ear left-ear"></div>
+              <div class="ear right-ear"></div>
+              <div class="eyes">
+                <span></span><span></span>
+              </div>
+              <div class="nose"></div>
+              <div class="blush left-blush"></div>
+              <div class="blush right-blush"></div>
+              <div class="smile"></div>
+            </div>
+            <div class="arm left-arm"></div>
+            <div class="arm right-arm"></div>
+            <div class="wave-hand">✋</div>
+          </div>
 
-    <br><br>
+          <div class="laptop">
+            <div class="laptop-screen">
+              <div class="screen-camera"></div>
+              <div class="screen-content">
+                <span class="code-pink">const</span> ameena = {<br>
+                &nbsp; creative: <span>true</span>,<br>
+                &nbsp; curious: <span>true</span>,<br>
+                &nbsp; learning: <span>"always"</span><br>
+                };
+                <div class="cursor"></div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="desk"></div>
+          <div class="desk-leg left-leg"></div>
+          <div class="desk-leg right-leg"></div>
+        </div>
+        <div class="scene-caption">Dreaming • Creating • Building</div>
+      </div>
 
-    My goal is to keep learning and grow into a professional who can
-    bring together <strong>business understanding, analytical thinking
-    and technological innovation.</strong>
-  </div>
-</section>
+      <a href="#about" class="scroll-hint">SCROLL TO EXPLORE ↓</a>
+    </section>
 
-<section id="interests">
-  <div class="section-heading reveal">
-    <small>Where my curiosity leads</small>
-    <h2>My interests ✨</h2>
-    <p>Areas I'm exploring as I shape my professional journey.</p>
-  </div>
+    <section class="intro-strip">
+      <span>CURIOUS MIND</span><i>✦</i>
+      <span>CREATIVE THINKER</span><i>✦</i>
+      <span>TECH ENTHUSIAST</span><i>✦</i>
+      <span>FUTURE BUILDER</span>
+    </section>
 
-  <div class="interest-grid">
-    <article class="card reveal">
-      <div class="card-icon">📊</div>
-      <h3>Business Analysis</h3>
-      <p>
-        Understanding business needs, analysing problems and
-        exploring data-driven decisions.
-      </p>
-    </article>
+    <section class="section about-section" id="about">
+      <div class="section-heading">
+        <p>01 / GET TO KNOW ME</p>
+        <h2>A little about <span>me.</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <span class="card-emoji">🎀</span>
+          <h3>My Story</h3>
+          <p>
+            I'm Ameena Nuha, a Computer Science Engineering student currently
+            pursuing my 5th semester under Visvesvaraya Technological University.
+            I enjoy exploring technology, creativity and practical problem-solving.
+          </p>
+          <p>
+            Beyond coding, I'm interested in business analysis, product
+            management, data analysis and healthcare IT. I love learning
+            how technology can make everyday experiences better.
+          </p>
+        </div>
+        <div class="interest-card">
+          <h3>What inspires me</h3>
+          <div class="interest-item">📊 <span>Business Analysis</span></div>
+          <div class="interest-item">💡 <span>Product Management</span></div>
+          <div class="interest-item">📈 <span>Data Analysis</span></div>
+          <div class="interest-item">🏥 <span>Healthcare IT</span></div>
+          <div class="interest-item">💻 <span>Web Development</span></div>
+          <div class="interest-item">🚀 <span>Innovation & Ideas</span></div>
+        </div>
+      </div>
+    </section>
 
-    <article class="card reveal">
-      <div class="card-icon">💡</div>
-      <h3>Product Management</h3>
-      <p>
-        Exploring product ideas, user needs, planning and the
-        process of turning ideas into useful solutions.
-      </p>
-    </article>
+    <section class="section skills-section" id="skills">
+      <div class="section-heading">
+        <p>02 / WHAT I BRING</p>
+        <h2>Skills & <span>strengths.</span></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">💻</div>
+          <h3>Technical Skills</h3>
+          <div class="tags">
+            <span>Java</span><span>C Programming</span><span>HTML</span>
+            <span>CSS</span><span>GitHub</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🧠</div>
+          <h3>Professional Skills</h3>
+          <div class="tags">
+            <span>Communication</span><span>Teamwork</span>
+            <span>Problem-solving</span><span>Documentation</span>
+            <span>Analytical Thinking</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📁</div>
+          <h3>Productivity Tools</h3>
+          <div class="tags">
+            <span>MS Word</span><span>PowerPoint</span><span>GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <article class="card reveal">
-      <div class="card-icon">🌐</div>
-      <h3>Healthcare IT</h3>
-      <p>
-        Interested in how digital technology can improve
-        healthcare services and experiences.
-      </p>
-    </article>
+    <section class="section projects-section" id="projects">
+      <div class="section-heading">
+        <p>03 / THINGS I'VE BEEN BUILDING</p>
+        <h2>Featured <span>projects.</span></h2>
+        <p class="section-subtitle">Ideas, experiments and digital solutions.</p>
+      </div>
 
-    <article class="card reveal">
-      <div class="card-icon">📈</div>
-      <h3>Data & Insights</h3>
-      <p>
-        Exploring data analysis, visualisation and the insights
-        that support better decisions.
-      </p>
-    </article>
+      <div class="projects-grid">
+        <article class="project-card project-one">
+          <div class="project-top"><span>01</span><span>⚡ AI & EV</span></div>
+          <div class="project-art">🔋</div>
+          <h3>EV SmartCharge AI</h3>
+          <p>A software-based electric vehicle charging optimisation prototype exploring smarter charging decisions and an interactive user experience.</p>
+          <div class="project-tags"><span>AI Concept</span><span>EV</span><span>Software</span></div>
+          <span class="project-status">Hackathon Project</span>
+        </article>
 
-    <article class="card reveal">
-      <div class="card-icon">🚀</div>
-      <h3>Innovation</h3>
-      <p>
-        Learning about emerging technologies, creative thinking
-        and practical problem-solving.
-      </p>
-    </article>
+        <article class="project-card project-two">
+          <div class="project-top"><span>02</span><span>💪 FITNESS</span></div>
+          <div class="project-art">🏋️</div>
+          <h3>M.M FITNESS</h3>
+          <p>A personalised fitness application concept featuring workout guidance, nutrition planning, hydration tracking and user profiles.</p>
+          <div class="project-tags"><span>Web App</span><span>Fitness</span><span>Firebase</span></div>
+          <span class="project-status">Development Project</span>
+        </article>
 
-    <article class="card reveal">
-      <div class="card-icon">🤝</div>
-      <h3>Collaboration</h3>
-      <p>
-        Interested in teamwork, communication and bringing
-        different ideas together.
-      </p>
-    </article>
-  </div>
-</section>
+        <article class="project-card project-three">
+          <div class="project-top"><span>03</span><span>💼 CAREER</span></div>
+          <div class="project-art">📋</div>
+          <h3>JobTrack</h3>
+          <p>A job and internship tracking platform concept designed to help students organise opportunities and explore career options.</p>
+          <div class="project-tags"><span>Web App</span><span>Career</span><span>Firebase</span></div>
+          <span class="project-status">Project Concept</span>
+        </article>
 
-<section class="skills" id="skills">
-  <div class="section-heading reveal">
-    <small>My growing toolkit</small>
-    <h2>Skills & strengths</h2>
-    <p>Technical foundations and professional skills I'm developing.</p>
-  </div>
+        <article class="project-card project-four">
+          <div class="project-top"><span>04</span><span>🌸 AI & BEAUTY</span></div>
+          <div class="project-art">🧴</div>
+          <h3>GlowCare AI</h3>
+          <p>A skincare assistance concept focused on skincare routines and personalised skincare information.</p>
+          <div class="project-tags"><span>AI Concept</span><span>Skincare</span></div>
+          <span class="project-status">Project Concept</span>
+        </article>
 
-  <div class="skill-pills reveal">
-    <span class="pill">Java</span>
-    <span class="pill">C Programming</span>
-    <span class="pill">HTML</span>
-    <span class="pill">CSS</span>
-    <span class="pill">GitHub</span>
-    <span class="pill">MS Word</span>
-    <span class="pill">PowerPoint</span>
-    <span class="pill">Communication</span>
-    <span class="pill">Teamwork</span>
-    <span class="pill">Problem Solving</span>
-    <span class="pill">Analytical Thinking</span>
-    <span class="pill">Documentation</span>
-  </div>
-</section>
+        <article class="project-card project-five">
+          <div class="project-top"><span>05</span><span>🗺️ MAPPING</span></div>
+          <div class="project-art">🌍</div>
+          <h3>LandScope</h3>
+          <p>A map-based land analysis concept exploring location visualisation and interactive map insights using Leaflet.</p>
+          <div class="project-tags"><span>Leaflet</span><span>Mapping</span><span>Web</span></div>
+          <span class="project-status">Project Concept</span>
+        </article>
+      </div>
+    </section>
 
-<section class="projects" id="projects">
-  <div class="section-heading reveal">
-    <small>Ideas in action</small>
-    <h2>Selected projects ♡</h2>
-    <p>Some of the ideas and digital experiences I've explored.</p>
-  </div>
+    <section class="section achievements-section" id="achievements">
+      <div class="section-heading">
+        <p>04 / MILESTONES</p>
+        <h2>Achievements & <span>growth.</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-card">
+          <div class="timeline-icon">🏆</div>
+          <div><h3>Achievements & Awards</h3>
+            <ul>
+              <li>NTSE 2022–23 – Karnataka State Rank 30</li>
+              <li>Smart Kid GK Olympiad – 1st Place in Class</li>
+              <li>Gold Medal in Science</li>
+              <li>Silver Medal in General Knowledge</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-icon">📜</div>
+          <div><h3>Technical Events & Certifications</h3>
+            <ul>
+              <li>DevFest Mysuru – Google for Developers (2025)</li>
+              <li>IEEE SB IGNITE – AI in Space Management (2025)</li>
+              <li>Bharat XR × Snap AR (2025)</li>
+              <li>TechSphere: HackQuest (2025)</li>
+              <li>Swinburne Quantum-Era Masterclass (2026)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-icon">🌟</div>
+          <div><h3>Leadership & Innovation</h3>
+            <ul>
+              <li>Tech Nova 2.0 – Event Coordinator (November 2026)</li>
+              <li>PRERANA 2026 – State-Level Innovation Hackathon, EV SmartCharge AI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <div class="projects-grid">
+    <section class="section education-section" id="education">
+      <div class="section-heading">
+        <p>05 / MY LEARNING JOURNEY</p>
+        <h2>Education & <span>growth.</span></h2>
+      </div>
+      <div class="education-card">
+        <div class="education-icon">🎓</div>
+        <div>
+          <p class="education-label">CURRENTLY STUDYING</p>
+          <h3>Bachelor of Engineering</h3>
+          <p>Computer Science Engineering</p>
+          <p>5th Semester · Visvesvaraya Technological University (VTU)</p>
+        </div>
+      </div>
+    </section>
 
-    <article class="card reveal">
-      <div class="project-number">PROJECT 01</div>
-      <div class="card-icon">⚡</div>
-      <h3>EV SmartCharge AI</h3>
-      <p>
-        A software prototype exploring intelligent electric
-        vehicle charging concepts and an interactive dashboard,
-        developed for a hackathon.
-      </p>
-      <a class="project-link"
-         href="https://github.com/ameenanuha16"
-         target="_blank" rel="noopener noreferrer">
-        Explore GitHub ↗
-      </a>
-    </article>
+    <section class="contact-section" id="contact">
+      <div class="contact-glow"></div>
+      <p>06 / LET'S CONNECT</p>
+      <h2>Have an idea?<br><span>Let's make it happen.</span></h2>
+      <p class="contact-description">I'm always interested in learning, collaborating and exploring new opportunities.</p>
+      <div class="contact-links">
+        <a href="https://github.com/ameenanuha16" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/ameena-nuha-1b3a54358/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.instagram.com/nuhaa05_/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+      <div class="footer">Made with ♡ by Ameena Nuha · © <span id="year"></span></div>
+    </section>
+  </main>
 
-    <article class="card reveal">
-      <div class="project-number">PROJECT 02</div>
-      <div class="card-icon">🌿</div>
-      <h3>M.M FITNESS</h3>
-      <p>
-        A fitness web application project exploring user profiles,
-        personalised workout ideas and activity tracking.
-      </p>
-      <a class="project-link"
-         href="https://ameenanuha16.github.io/M.M-Fitness/"
-         target="_blank" rel="noopener noreferrer">
-        View project ↗
-      </a>
-    </article>
-
-    <article class="card reveal">
-      <div class="project-number">PROJECT 03</div>
-      <div class="card-icon">💼</div>
-      <h3>JobTrack</h3>
-      <p>
-        A career platform concept focused on organising
-        internship and job opportunities.
-      </p>
-      <a class="project-link"
-         href="https://github.com/ameenanuha16"
-         target="_blank" rel="noopener noreferrer">
-        Explore GitHub ↗
-      </a>
-    </article>
-
-    <article class="card reveal">
-      <div class="project-number">PROJECT 04</div>
-      <div class="card-icon">✨</div>
-      <h3>GlowCare AI</h3>
-      <p>
-        A skincare assistance concept exploring personalised
-        skincare information and user-friendly digital experiences.
-      </p>
-    </article>
-
-    <article class="card reveal">
-      <div class="project-number">PROJECT 05</div>
-      <div class="card-icon">🗺️</div>
-      <h3>LandScope</h3>
-      <p>
-        A mapping and land-analysis concept exploring
-        location-based information and interactive maps.
-      </p>
-    </article>
-
-  </div>
-</section>
-
-<section id="education">
-  <div class="section-heading reveal">
-    <small>My academic journey</small>
-    <h2>Education 🎓</h2>
-  </div>
-
-  <div class="education-box reveal">
-    <h3>Bachelor of Engineering – Computer Science</h3>
-    <p>Visvesvaraya Technological University (VTU)</p>
-    <p>Undergraduate student · 5th Semester</p>
-    <p>
-      Exploring computer science, programming, software projects
-      and emerging technologies.
-    </p>
-  </div>
-</section>
-
-<section class="achievements" id="achievements">
-  <div class="section-heading reveal">
-    <small>Moments that matter</small>
-    <h2>Achievements & recognition 🏆</h2>
-  </div>
-
-  <div class="achievements-grid">
-
-    <article class="card reveal">
-      <div class="card-icon">🏅</div>
-      <h3>NSTSE 2022–23</h3>
-      <p>Karnataka State Rank 30.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">🥇</div>
-      <h3>Science Gold Medal</h3>
-      <p>Recognised for achievement in Science.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">🥈</div>
-      <h3>GK Silver Medal</h3>
-      <p>Recognised for achievement in General Knowledge.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">🏆</div>
-      <h3>Smart Kid GK Olympiad</h3>
-      <p>First place in class.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">🌍</div>
-      <h3>DevFest Mysuru</h3>
-      <p>Google for Developers event · 2025.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">🤖</div>
-      <h3>IEEE SB IGNITE</h3>
-      <p>AI in Space Management · 2025.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">🥽</div>
-      <h3>Bharat XR × Snap AR</h3>
-      <p>Technology event · 2025.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">💻</div>
-      <h3>TechSphere: HackQuest</h3>
-      <p>Technology event · 2025.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">⚛️</div>
-      <h3>Swinburne Quantum-Era</h3>
-      <p>Masterclass · 2026.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">🎤</div>
-      <h3>Tech Nova 2.0</h3>
-      <p>Event Coordinator · November 2026.</p>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-icon">🚀</div>
-      <h3>PRERANA 2026</h3>
-      <p>State-Level Innovation Hackathon participation.</p>
-    </article>
-
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="section-heading reveal">
-    <small>Let's connect</small>
-    <h2>Let's create something meaningful ♡</h2>
-  </div>
-
-  <p>
-    Open to learning opportunities, collaborations,
-    internships and professional connections.
-  </p>
-
-  <div class="contact-links">
-    <a class="btn btn-primary"
-       href="https://github.com/ameenanuha16"
-       target="_blank" rel="noopener noreferrer">
-      GitHub ↗
-    </a>
-
-    <a class="btn btn-outline"
-       href="https://www.linkedin.com/in/ameena-nuha-1b3a54358/"
-       target="_blank" rel="noopener noreferrer">
-      LinkedIn ↗
-    </a>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  Made with ♡ by Ameena Nuha · Dream. Build. Grow.
-</footer>
-
-<script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('show');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach(element => {
-  observer.observe(element);
-});
-</script>
-
+  <button id="topButton" aria-label="Back to top">↑</button>
+  <script src="script-new.js"></script>
 </body>
 </html>
