@@ -1,10 +1,12 @@
-// Mobile navigation
+// MOBILE NAVIGATION
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.querySelector(".nav-links");
 
 menuToggle.addEventListener("click", () => {
   navLinks.classList.toggle("open");
-  menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+
+  menuToggle.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
@@ -14,29 +16,63 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
-// Welcome speech
+// WELCOME GREETING
 const speech = document.getElementById("speech");
 
 const greetings = [
-  "Heyyy! Welcome to my little world! 💗",
-  "Hi there! So happy you're here! ✨",
-  "Let's explore my creative journey! 🌸"
+  "Heyyy! Welcome to my world! 💗",
+  "Hello there! So happy you're here! ✨",
+  "Come, let's explore my journey! 🌸",
+  "Thanks for visiting my portfolio! 💕"
 ];
 
 let greetingIndex = 0;
 
-setTimeout(() => {
+window.addEventListener("load", () => {
   speech.textContent = greetings[0];
-}, 500);
 
+  const waveHand = document.querySelector(".wave-hand");
+
+  if (waveHand) {
+    waveHand.style.animation = "none";
+
+    void waveHand.offsetWidth;
+
+    waveHand.style.animation = "wave 1.5s ease-in-out 3";
+  }
+});
+
+// CHANGE HERO TEXT
+const changingText = document.getElementById("changingText");
+
+const phrases = [
+  "digital experiences.",
+  "creative ideas.",
+  "meaningful solutions.",
+  "better possibilities."
+];
+
+let phraseIndex = 0;
+
+setInterval(() => {
+  changingText.style.opacity = "0";
+
+  setTimeout(() => {
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+    changingText.textContent = phrases[phraseIndex];
+    changingText.style.opacity = "1";
+  }, 300);
+}, 3000);
+
+// CHANGE SPEECH BUBBLE
 setInterval(() => {
   greetingIndex = (greetingIndex + 1) % greetings.length;
   speech.textContent = greetings[greetingIndex];
-}, 6000);
+}, 7000);
 
-// Scroll reveal animations
+// SCROLL REVEAL
 const revealElements = document.querySelectorAll(
-  ".section-heading, .about-card, .interest-card, .skill-card, .project-card, .timeline-card, .education-card"
+  ".section-label, .section-title, .about-content, .skill-card, .project-card, .achievement-card, .education-card"
 );
 
 revealElements.forEach(element => {
@@ -56,7 +92,7 @@ const observer = new IntersectionObserver(entries => {
 
 revealElements.forEach(element => observer.observe(element));
 
-// Back to top button
+// BACK TO TOP
 const topButton = document.getElementById("topButton");
 
 window.addEventListener("scroll", () => {
@@ -74,16 +110,6 @@ topButton.addEventListener("click", () => {
   });
 });
 
-// Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
-
-// Character wave again when the page is opened
-const waveHand = document.querySelector(".wave-hand");
-
-window.addEventListener("load", () => {
-  waveHand.style.animation = "none";
-
-  requestAnimationFrame(() => {
-    waveHand.style.animation = "wave 1.6s ease-in-out 1";
-  });
-});
+// CURRENT YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
